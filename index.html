@@ -1,0 +1,114 @@
+<!DOCTYPE html> 
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Portfolio</title>
+	<link rel="stylesheet" href="aesthetic.css">
+</head>
+
+<body>
+
+<nav class="sidebar">
+  <div class="logo">🌸 Menu</div>
+  <a href="#home" class="nav-link active"><span class="icon">🏠</span><span class="link-text">Accueil</span></a>
+  <a href="#about" class="nav-link"><span class="icon">👩‍💻</span><span class="link-text">À propos</span></a>
+  <a href="#skills" class="nav-link"><span class="icon">✨</span><span class="link-text">Compétences</span></a>
+  <a href="#projects" class="nav-link"><span class="icon">💼</span><span class="link-text">Projets</span></a>
+  <a href="#documents" class="nav-link"><span class="icon">📄</span><span class="link-text">Documents</span></a>
+  <a href="#certifications" class="nav-link"><span class="icon">🎓</span><span class="link-text">Certifications</span></a>
+  <a href="#veille" class="nav-link"><span class="icon">🔍</span><span class="link-text">Veille technologique</span></a>
+  <a href="#contact" class="nav-link"><span class="icon">📬</span><span class="link-text">Contact</span></a>
+</nav>
+
+<main>
+
+<section id="home">
+  <h1>Bienvenue</h1>
+  <div class="subtitle">
+    <span class="typewriter">Je m'appelle Sanae Bouiaoumad et je suis étudiante en informatique</span>
+  </div>
+  <div class="bubble" style="width:80px;height:80px;top:20%;left:30%;"></div>
+  <div class="bubble" style="width:60px;height:60px;top:60%;left:70%;"></div>
+</section>
+
+<section id="about">
+  <h2>À propos</h2>
+  <p>.</p>
+</section>
+
+<section id="skills">
+  <h2>Mes compétences</h2>
+  <div class="skills-list">
+    <div class="skill">HTML / CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Python</div>
+    <div class="skill">SQL</div>
+    <div class="skill">Figma</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Mes projets</h2>
+  <div class="projects-grid">
+    <div class="project"><img src="https://via.placeholder.com/300x180"><p>.</p></div>
+    <div class="project"><img src="https://via.placeholder.com/300x180"><p>.</p></div>
+  </div>
+</section>
+
+<section id="documents">
+  <h2>Documents</h2>
+  <p>.</p>
+</section>
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <p>.</p>
+</section>
+
+<section id="veille">
+  <h2>Veille technologique</h2>
+  <p>.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form>
+    <input type="text" placeholder="Nom">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button>Envoyer</button>
+  </form>
+</section>
+
+<footer>© 2025 — BTS SIO</footer>
+
+</main>
+
+<script>
+const sections=document.querySelectorAll("section");
+const links=document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll",()=>{
+  let current="";
+  sections.forEach(section=>{
+    if(scrollY>=section.offsetTop-150){
+      current=section.id;
+    }
+  });
+  links.forEach(link=>{
+    link.classList.remove("active");
+    if(link.getAttribute("href").includes(current)){
+      link.classList.add("active");
+    }
+  });
+  sections.forEach(section=>{
+    if(section.getBoundingClientRect().top<window.innerHeight-150){
+      section.classList.add("visible");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
